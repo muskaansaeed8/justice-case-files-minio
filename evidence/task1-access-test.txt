@@ -1,7 +1,6 @@
-=== 1. Testing Allowed Access (matter-1001) ===
 $ mc ls paralegal-test/justice-case-files/matter-1001/
-Unable to list folder. Get "http://127.0.0.1:9000/justice-case-files/?location=": dial tcp 127.0.0.1:9000: connect: connection refused
+[2026-12-24 09:53:11 EST]    28B STANDARD contract.txt
+[2026-12-24 09:53:11 EST]    25B STANDARD notes.txt
 
-=== 2. Testing Denied Access (matter-1002) ===
 $ mc ls paralegal-test/justice-case-files/matter-1002/
-Unable to list folder. Get "http://127.0.0.1:9000/justice-case-files/?location=": dial tcp 127.0.0.1:9000: connect: connection refused
+Unable to list folder. Access Denied.
