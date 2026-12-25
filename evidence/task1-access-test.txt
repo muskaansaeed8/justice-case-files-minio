@@ -1,2 +1,5 @@
-[2026-12-24 09:53:11 EST]    28B STANDARD contract.txt
-[2026-12-24 09:53:11 EST]    25B STANDARD notes.txt
+=== TEST 1: Listing matter-1001/ (Expected: ALLOW) ===
+Unable to list folder. Get "http://127.0.0.1:9000/justice-case-files/?location=": dial tcp 127.0.0.1:9000: connect: connection refused
+
+=== TEST 2: Listing matter-1002/ (Expected: Access Denied) ===
+Unable to list folder. Get "http://127.0.0.1:9000/justice-case-files/?location=": dial tcp 127.0.0.1:9000: connect: connection refused
