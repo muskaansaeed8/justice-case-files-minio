@@ -15,8 +15,8 @@ This repository contains the configuration, IAM policy, sample files, and access
    mc mb local/justice-case-files
    mc cp sample-files/contract.txt local/justice-case-files/matter-1001/
    mc cp sample-files/notes.txt local/justice-case-files/matter-1001/
-   mc cp sample-files/contract.txt local/justice-case-files/matter-1002/
-   mc cp sample-files/notes.txt local/justice-case-files/matter-1002/
+   mc cp sample-files/billing.txt local/justice-case-files/matter-1002/
+   mc cp sample-files/nda.txt local/justice-case-files/matter-1002/
    ```
 
 3. **Create Least-Privilege Policy & Provision Paralegal User:**
