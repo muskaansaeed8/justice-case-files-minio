@@ -1,0 +1,14 @@
+=== TASK 2: GAP TESTING RESULTS ===
+--- 1. Allowed Read (matter-1001): Expected SUCCESS ---
+[2026-12-24 09:53:11 EST]    28B STANDARD contract.txt
+[2026-12-24 09:53:11 EST]    25B STANDARD notes.txt
+
+--- 2. Cross-Matter Access (matter-1002): Expected AccessDenied ---
+Unable to list folder. Access Denied.
+
+--- 3. Unauthorized Upload (PutObject): Expected AccessDenied ---
+`/home/kali/justice-case-files-minio/test-upload.txt` -> `paralegal-test/justice-case-files/matter-1001/test-upload.txt`
+Unable to copy `/home/kali/justice-case-files-minio/test-upload.txt`. Insufficient permissions to access this path `http://127.0.0.1:9000/justice-case-files/matter-1001/test-upload.txt`
+
+--- 4. Unauthorized Delete (DeleteObject): Expected AccessDenied ---
+Unable to remove `paralegal-test/justice-case-files/matter-1001/contract.txt`. Access Denied.
