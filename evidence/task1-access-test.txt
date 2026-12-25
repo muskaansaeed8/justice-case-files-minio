@@ -1,5 +1,7 @@
-=== TEST 1: Listing matter-1001/ (Expected: ALLOW) ===
+=== 1. Testing Allowed Access (matter-1001) ===
+$ mc ls paralegal-test/justice-case-files/matter-1001/
 Unable to list folder. Get "http://127.0.0.1:9000/justice-case-files/?location=": dial tcp 127.0.0.1:9000: connect: connection refused
 
-=== TEST 2: Listing matter-1002/ (Expected: Access Denied) ===
+=== 2. Testing Denied Access (matter-1002) ===
+$ mc ls paralegal-test/justice-case-files/matter-1002/
 Unable to list folder. Get "http://127.0.0.1:9000/justice-case-files/?location=": dial tcp 127.0.0.1:9000: connect: connection refused

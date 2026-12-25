@@ -3,44 +3,39 @@
 ## Overview
 This repository contains the configuration, IAM policy, sample files, and access verification evidence for locking down client case files in MinIO using least-privilege access controls.
 
-## Reproducible Setup Commands
+## Setup Commands (MinIO `mc` CLI)
 
-### 1. MinIO Deployment (Docker)
-```bash
-docker run -d --name minio \
-  -p 9000:9000 -p 9001:9001 \
-  -e "MINIO_ROOT_USER=minioadmin" \
-  -e "MINIO_ROOT_PASSWORD=<ROOT_PASSWORD>" \
-  minio/minio server /data --console-address ":9001"
+1. **Configure MinIO Admin Alias:**
+   ```bash
+   mc alias set local http://127.0.0.1:9000 minioadmin <ROOT_PASSWORD>
+   ```
 
-mc alias set myminio http://127.0.0.1:9000 minioadmin '<ROOT_PASSWORD>'
-```
+2. **Create Bucket & Upload Sample Files (`matter-1001` & `matter-1002`):**
+   ```bash
+   mc mb local/justice-case-files
+   mc cp sample-files/contract.txt local/justice-case-files/matter-1001/
+   mc cp sample-files/notes.txt local/justice-case-files/matter-1001/
+   mc cp sample-files/contract.txt local/justice-case-files/matter-1002/
+   mc cp sample-files/notes.txt local/justice-case-files/matter-1002/
+   ```
 
-### 2. Bucket, Folder Structure & Sample Files
-```bash
-mc mb myminio/justice-case-files
+3. **Create Least-Privilege Policy & Provision Paralegal User:**
+   ```bash
+   mc admin policy create local paralegal-policy paralegal-policy.json
+   mc admin user add local paralegal <STRONG_PARALEGAL_PASSWORD>
+   mc admin policy attach local paralegal-policy --user paralegal
+   ```
 
-mc cp sample-files/contract.txt myminio/justice-case-files/matter-1001/
-mc cp sample-files/notes.txt myminio/justice-case-files/matter-1001/
-mc cp sample-files/* myminio/justice-case-files/matter-1002/
-```
+4. **Configure Paralegal Alias for Testing:**
+   ```bash
+   mc alias set paralegal-test http://127.0.0.1:9000 paralegal <STRONG_PARALEGAL_PASSWORD>
+   ```
 
-### 3. Least-Privilege IAM Policy (`paralegal-policy.json`)
-```bash
-mc admin policy create myminio paralegal-readonly paralegal-policy.json
-```
-
-### 4. Provision `paralegal` User & Attach Policy
-```bash
-mc admin user add myminio paralegal '<PARALEGAL_STRONG_PASSWORD>'
-mc admin policy attach myminio paralegal-readonly --user paralegal
-```
-
-## Authentication & MFA Note
-Standalone MinIO Community Edition uses CLI-based (`mc`) IAM management and does not include a built-in TOTP/MFA UI panel (native MFA in MinIO requires an external OpenID Connect/LDAP identity provider). Because this local deployment uses standalone MinIO IAM, account security is enforced using a high-entropy secret key (`>= 16` mixed characters), private bucket access, and least-privilege prefix-scoped JSON IAM policies.
+## Note on MFA (MinIO Community Edition)
+In the latest MinIO Community Edition, built-in IAM MFA configuration is not available in the standalone Community UI/CLI without an external Identity Provider (OIDC/LDAP). Therefore, user access is strictly enforced using dedicated strong credentials, private bucket defaults, and the scoped `paralegal-policy.json` IAM policy.
 
 ## Verification Results
 - **Allowed Access (`matter-1001/`):** Successfully listed `contract.txt` and `notes.txt`.
 - **Blocked Access (`matter-1002/`):** Returned `Access Denied`, confirming folder-level isolation.
 
-See `evidence/task1-access-test.txt` for the complete CLI verification log.
+See `evidence/task1-access-test.txt` for complete terminal outputs.
