@@ -82,3 +82,15 @@ See `evidence/task1-access-test.txt` for complete terminal outputs.
   ```json
   "Action": ["s3:GetObject", "s3:ListBucket"],
   ```
+
+| **Admin** | Read / Write | Read / Write | Read / Write |
+
+### 5. Fourth Role (Admin) Access Verification
+- **Allowed:** `mc cat admin/justice-case-files/matter-1002/brief.txt` -> Allowed (Prints file contents)
+- **Blocked:** `mc rb admin/justice-case-files` -> Blocked (Bucket non-empty / deletion prevented)
+
+| **Admin** | Read / Write | Read / Write | Read / Write |
+
+### 5. Fourth Role (Admin) Access Verification
+- **Allowed:** `mc cat admin/justice-case-files/matter-1002/brief.txt` -> Allowed (Prints file contents)
+- **Blocked:** `mc rb admin/justice-case-files` -> Blocked (Bucket non-empty / deletion prevented)

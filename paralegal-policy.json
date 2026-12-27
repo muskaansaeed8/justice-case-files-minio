@@ -1,4 +1,3 @@
-
 {
   "Version": "2012-10-17",
   "Statement": [
@@ -9,13 +8,21 @@
       "Condition": {
         "StringLike": {
           "s3:prefix": ["matter-1001/*", "matter-1001"]
+        },
+        "StringEquals": {
+          "jwt:preferred_username": ["paralegal"]
         }
       }
     },
     {
       "Effect": "Allow",
       "Action": ["s3:GetObject"],
-      "Resource": ["arn:aws:s3:::justice-case-files/matter-1001/*"]
+      "Resource": ["arn:aws:s3:::justice-case-files/matter-1001/*"],
+      "Condition": {
+        "StringEquals": {
+          "jwt:preferred_username": ["paralegal"]
+        }
+      }
     }
   ]
 }
