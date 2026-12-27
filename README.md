@@ -88,3 +88,19 @@ See `evidence/task1-access-test.txt` for complete terminal outputs.
   ```json
   "Action": ["s3:GetObject", "s3:ListBucket"],
   ```
+
+---
+
+## Handover & Operations Guide
+
+### Architecture & Daily Access
+- **Storage Service:** Local MinIO container (`minio-community`) accessible at `http://127.0.0.1:9000`.
+- **Root Account Policy:** The root user (`minioadmin`) is reserved strictly for emergency recovery and IAM administration. Routine case-file access must use role-specific accounts provisioned by `./setup-rbac.sh`.
+
+### Running the Security Audit
+To verify bucket privacy and IAM boundaries at any time:
+```bash
+./audit-bucket.sh
+```
+- **Audit Evidence:** Baseline and remediated outputs are stored in `evidence/before.txt` and `evidence/after.txt`.
+- **Audit Report:** Full scan-and-fix summary is available in [`REPORT.md`](./REPORT.md).

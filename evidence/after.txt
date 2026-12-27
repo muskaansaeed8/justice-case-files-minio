@@ -1,0 +1,31 @@
+=== 1. Anonymous Bucket Policy Check ===
+Access permission for `local/justice-case-files` is `private`
+
+=== 2. Anonymous HTTP Read/List Check ===
+HTTP Status: 403
+
+=== 3. Anonymous HTTP Write Check ===
+HTTP Status: 403
+
+=== 4. Attached IAM Policies vs. Roles Map ===
+diagnostics
+writeonly
+admin_user-policy
+auditor_user-policy
+consoleAdmin
+lead_attorney-policy
+paralegal_user-policy
+readonly
+readwrite
+--- auditor_user-policy ---
+{"PolicyName":"auditor_user-policy","Policy":{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["s3:GetObject"],"Resource":["arn:aws:s3:::justice-case-files/billing/*"]}]},"CreateDate":"2026-12-27T15:36:27.663Z","UpdateDate":"2026-12-27T15:36:27.663Z"}
+--- lead_attorney-policy ---
+{"PolicyName":"lead_attorney-policy","Policy":{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["s3:ListBucket"],"Resource":["arn:aws:s3:::justice-case-files"]},{"Effect":"Allow","Action":["s3:PutObject","s3:DeleteObject","s3:GetObject"],"Resource":["arn:aws:s3:::justice-case-files/*"]}]},"CreateDate":"2026-12-27T15:36:25.105Z","UpdateDate":"2026-12-27T15:36:25.105Z"}
+--- paralegal_user-policy ---
+{"PolicyName":"paralegal_user-policy","Policy":{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["s3:ListBucket"],"Resource":["arn:aws:s3:::justice-case-files"],"Condition":{"StringLike":{"s3:prefix":["matter-1001/*"]}}},{"Effect":"Allow","Action":["s3:PutObject","s3:GetObject"],"Resource":["arn:aws:s3:::justice-case-files/matter-1001/*"]}]},"CreateDate":"2026-12-27T15:36:26.605Z","UpdateDate":"2026-12-27T15:36:26.605Z"}
+--- admin_user-policy ---
+{"PolicyName":"admin_user-policy","Policy":{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["s3:*"],"Resource":["arn:aws:s3:::justice-case-files/*"]}]},"CreateDate":"2026-12-27T15:36:28.318Z","UpdateDate":"2026-12-27T15:36:28.318Z"}
+
+=== 5. Root Account Daily Use Check ===
+Root user (minioadmin): Reserved strictly for initial bootstrap and IAM administration.
+Daily operations use dedicated least-privilege IAM users:
