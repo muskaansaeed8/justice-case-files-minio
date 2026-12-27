@@ -51,6 +51,7 @@ See `evidence/task1-access-test.txt` for complete terminal outputs.
 | **Lead Attorney** | Read / Write | Read / Write | Read / Write |
 | **Paralegal** | Read / Write | None | None |
 | **Auditor** | None | None | Read |
+| **Admin** | Read / Write | Read / Write | Read / Write |
 
 ### 2. Test List
 
@@ -75,6 +76,11 @@ See `evidence/task1-access-test.txt` for complete terminal outputs.
 | **Auditor** | `mc ls auditor/justice-case-files/billing/` | Allowed (Lists `ledger.txt`) | Blocked (`Unable to list folder. Access Denied.`) | **No (Gap)** |
 | **Auditor** | `echo "tamper" \| mc pipe auditor/justice-case-files/billing/ledger.txt` | Blocked (`AccessDenied`) | Blocked (`Insufficient permissions to access this path`) | Yes |
 
+
+
+| **Admin** | `mc cat admin/justice-case-files/matter-1002/brief.txt` | Allowed (Prints text) | Allowed (Matter 1002 restricted brief) | Yes |
+| **Admin** | `mc rb admin/justice-case-files` | Blocked (AccessDenied) | Blocked (Bucket not empty / policy restriction) | Yes |
+
 ### 4. Gap Analysis & One-Line Policy Fix
 
 * **Identified Gap:** When the Auditor runs `mc ls auditor/justice-case-files/billing/`, MinIO returns `Unable to list folder. Access Denied.` even though the Auditor has `Read` permissions on `billing/`. This happens because `auditor-policy.json` grants `s3:GetObject` on `billing/*` but omits `s3:ListBucket` on the bucket resource.
@@ -82,15 +88,3 @@ See `evidence/task1-access-test.txt` for complete terminal outputs.
   ```json
   "Action": ["s3:GetObject", "s3:ListBucket"],
   ```
-
-| **Admin** | Read / Write | Read / Write | Read / Write |
-
-### 5. Fourth Role (Admin) Access Verification
-- **Allowed:** `mc cat admin/justice-case-files/matter-1002/brief.txt` -> Allowed (Prints file contents)
-- **Blocked:** `mc rb admin/justice-case-files` -> Blocked (Bucket non-empty / deletion prevented)
-
-| **Admin** | Read / Write | Read / Write | Read / Write |
-
-### 5. Fourth Role (Admin) Access Verification
-- **Allowed:** `mc cat admin/justice-case-files/matter-1002/brief.txt` -> Allowed (Prints file contents)
-- **Blocked:** `mc rb admin/justice-case-files` -> Blocked (Bucket non-empty / deletion prevented)
