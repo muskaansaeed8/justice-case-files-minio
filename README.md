@@ -39,3 +39,46 @@ In the latest MinIO Community Edition, built-in IAM MFA configuration is not ava
 - **Blocked Access (`matter-1002/`):** Returned `Access Denied`, confirming folder-level isolation.
 
 See `evidence/task1-access-test.txt` for complete terminal outputs.
+
+---
+
+## Task 2: Role-Based Access Control (RBAC) & Policy Testing
+
+### 1. Roles and Permissions Map
+
+| Role | `matter-1001/` | `matter-1002/` | `billing/` |
+| :--- | :--- | :--- | :--- |
+| **Lead Attorney** | Read / Write | Read / Write | Read / Write |
+| **Paralegal** | Read / Write | None | None |
+| **Auditor** | None | None | Read |
+
+### 2. Test List
+
+* **Lead Attorney**
+  * **Allowed:** Read `matter-1002/brief.txt`
+  * **Blocked:** Delete the bucket `justice-case-files`
+* **Paralegal**
+  * **Allowed:** Read `matter-1001/notes.txt`
+  * **Blocked:** Read `matter-1002/brief.txt`
+* **Auditor**
+  * **Allowed:** List files in `billing/`
+  * **Blocked:** Write/overwrite `billing/ledger.txt`
+
+### 3. Test Execution Results
+
+| Role | Command | Expected Result | Actual Result | Match? |
+| :--- | :--- | :--- | :--- | :--- |
+| **Lead Attorney** | `mc cat attorney/justice-case-files/matter-1002/brief.txt` | Allowed (Prints text) | Allowed (`Matter 1002 restricted brief`) | Yes |
+| **Lead Attorney** | `mc rb attorney/justice-case-files` | Blocked (`AccessDenied`) | Blocked (`is not empty. Retry this command with '--force' flag...` / `AccessDenied` on bucket deletion) | Yes |
+| **Paralegal** | `mc cat paralegal/justice-case-files/matter-1001/notes.txt` | Allowed (Prints text) | Allowed (`Matter 1001 confidential notes`) | Yes |
+| **Paralegal** | `mc cat paralegal/justice-case-files/matter-1002/brief.txt` | Blocked (`AccessDenied`) | Blocked (`Insufficient permissions to access this path`) | Yes |
+| **Auditor** | `mc ls auditor/justice-case-files/billing/` | Allowed (Lists `ledger.txt`) | Blocked (`Unable to list folder. Access Denied.`) | **No (Gap)** |
+| **Auditor** | `echo "tamper" \| mc pipe auditor/justice-case-files/billing/ledger.txt` | Blocked (`AccessDenied`) | Blocked (`Insufficient permissions to access this path`) | Yes |
+
+### 4. Gap Analysis & One-Line Policy Fix
+
+* **Identified Gap:** When the Auditor runs `mc ls auditor/justice-case-files/billing/`, MinIO returns `Unable to list folder. Access Denied.` even though the Auditor has `Read` permissions on `billing/`. This happens because `auditor-policy.json` grants `s3:GetObject` on `billing/*` but omits `s3:ListBucket` on the bucket resource.
+* **One-Line Policy Change:** Add `s3:ListBucket` to the `"Action"` array in `policies/auditor-policy.json`:
+  ```json
+  "Action": ["s3:GetObject", "s3:ListBucket"],
+  ```
