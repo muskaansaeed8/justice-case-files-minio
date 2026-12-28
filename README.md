@@ -104,3 +104,6 @@ To verify bucket privacy and IAM boundaries at any time:
 ```
 - **Audit Evidence:** Baseline and remediated outputs are stored in `evidence/before.txt` and `evidence/after.txt`.
 - **Audit Report:** Full scan-and-fix summary is available in [`REPORT.md`](./REPORT.md).
+- **Walkthrough Recording (2–3 min):** [Watch Setup & Security Verification Demo]https://drive.google.com/file/d/1EIvDS1OmFTNiy0gDFauQGSLFUC25h0CE/view?usp=sharing
+
+
